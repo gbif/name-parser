@@ -9,7 +9,7 @@
     </parent>
 
     <artifactId>name-parser-api</artifactId>
-    <version>6.0.2-SNAPSHOT</version>
+    <version>6.0.3-SNAPSHOT</version>
 
     <name>GBIF Name Parser API</name>
     <description>The GBIF Name Parser model classes, formatter and the NameParser/ParseResult contract.</description>
