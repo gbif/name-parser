@@ -16,6 +16,15 @@ in [gbif/name-parser-rust](https://github.com/gbif/name-parser-rust), which has 
 - `publishedInYear` is read from a year with a letter (`Jones, 1900a`).
 - The Azerbaijani `ə` is no homoglyph; `foldToAscii` knows `Đ`, `Þ`, `þ`, `ı`, `Ħ` and `ħ`.
 
+## 6.0.2 (2026-11-27)
+
+- `ParsedName.anchor()` drops the GTDB suffix of a split taxon (`Desulfobacterota_B` anchors on
+  `Desulfobacterota`).
+- `NameFormatter` writes no question mark in a rendered name, and writes the dotless `n sp` marker of
+  a new species.
+- `Warnings` holds the constants the parser emits, with a digit or odd character warning per name
+  part.
+
 ## 6.0.1 (2026-11-18)
 
 - `NameFormatter` writes names as the Rust engine's formatter does. A phrase that spells out its
