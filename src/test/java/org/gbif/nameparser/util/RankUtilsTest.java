@@ -156,7 +156,13 @@ public class RankUtilsTest {
     assertInferred("Negarnaviricota", null, Rank.PHYLUM);
     assertInferred("Picornavirales", null, Rank.ORDER);
     assertInferred("Riboviria", null, Rank.REALM);
-  
+
+    // an ending that many genera share tells no rank
+    assertInferred("Escherichia", NomCode.BACTERIAL, Rank.UNRANKED);
+    assertInferred("Fragaria", NomCode.BOTANICAL, Rank.UNRANKED);
+    assertInferred("Echinacea", NomCode.BOTANICAL, Rank.UNRANKED);
+    assertInferred("Globigerina", NomCode.ZOOLOGICAL, Rank.UNRANKED);
+
     assertEquals(Rank.SPECIES, RankUtils.inferRank(build("Abies","Abies", "alba")));
     assertEquals(Rank.SPECIES, RankUtils.inferRank(build("Abies", null, "alba")));
     assertEquals(Rank.INFRAGENERIC_NAME, RankUtils.inferRank(build(null, "Abies", null)));

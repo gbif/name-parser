@@ -13,6 +13,8 @@ in [gbif/name-parser-rust](https://github.com/gbif/name-parser-rust), which has 
   it a formula.
 - `NameFormatter` shows the qualifier of a uninomial (`cf. Craticula`) and no `cv.` before the
   infraspecific epithet of a cultivar (`Gallus gallus domesticus 'Leghorn'`).
+- `RankUtils` infers no rank from -ia, -aria, -acea and -ina, the endings of many genera, as the Rust
+  engine does: *Escherichia* was a class, *Fragaria* an infraorder.
 - `publishedInYear` is read from a year with a letter (`Jones, 1900a`).
 - The Azerbaijani `ə` is no homoglyph; `foldToAscii` knows `Đ`, `Þ`, `þ`, `ı`, `Ħ` and `ħ`.
 

@@ -200,6 +200,12 @@ public class RankUtils {
    * therefore most accurate matches.
    * See https://code.iczn.org/formation-and-treatment-of-names/article-29-family-group-names/#art-29-2
    * and https://en.wikipedia.org/wiki/Taxonomic_rank#Terminations_of_names
+   * <p>
+   * An ending that many genera share tells no rank and is not listed: with -ia, -aria, -acea and -ina
+   * Escherichia was a class, Fragaria an infraorder, Echinacea a superfamily and Globigerina a subtribe.
+   * <p>
+   * The Rust engine has the same table (<code>rank-suffixes.tsv</code> in name-parser-rust), and a test of its
+   * Java binding compares the two: change both.
    */
   public static final Map<NomCode, Map<String, Rank>> SUFFICES_RANK_MAP =
       // ImmutableMap keeps insertion order
@@ -211,8 +217,7 @@ public class RankUtils {
               Map.entry("ales", ORDER),
               Map.entry("idae", SUBCLASS),
               Map.entry("inae", SUBTRIBE),
-              Map.entry("eae", TRIBE),
-              Map.entry("ia", CLASS)
+              Map.entry("eae", TRIBE)
           ),
           NomCode.BOTANICAL, linkedHashMap(
               Map.entry("mycetidae", SUBCLASS),
@@ -229,8 +234,6 @@ public class RankUtils {
               Map.entry("aceae", FAMILY),
               Map.entry("idae", SUBCLASS),
               Map.entry("anae", SUPERORDER),
-              Map.entry("acea", SUPERFAMILY),
-              Map.entry("aria", INFRAORDER),
               Map.entry("ales", ORDER),
               Map.entry("inae", SUBTRIBE),
               Map.entry("eae", TRIBE)
@@ -240,8 +243,7 @@ public class RankUtils {
               Map.entry("oidae", EPIFAMILY),
               Map.entry("idae", FAMILY),
               Map.entry("inae", SUBFAMILY),
-              Map.entry("ini", TRIBE),
-              Map.entry("ina", SUBTRIBE)
+              Map.entry("ini", TRIBE)
           ),
           NomCode.VIRUS, linkedHashMap(
               Map.entry("viricetidae", SUBCLASS),
