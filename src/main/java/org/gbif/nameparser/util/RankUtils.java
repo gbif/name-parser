@@ -113,6 +113,7 @@ public class RankUtils {
       "agg", SPECIES_AGGREGATE,
       "aggr", SPECIES_AGGREGATE,
       "group", SPECIES_AGGREGATE,
+      "microsp", SPECIES,
       "sp", SPECIES,
       "spec", SPECIES,
       "species", SPECIES,

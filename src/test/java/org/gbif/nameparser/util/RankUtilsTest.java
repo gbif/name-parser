@@ -206,6 +206,8 @@ public class RankUtilsTest {
   @Test
   public void testRankMarkers() {
     assertEquals(Rank.SUBSPECIES, RankUtils.inferRank("agamossp."));
+    assertEquals(Rank.SPECIES, RankUtils.inferRank("agamosp."));
+    assertEquals(Rank.SPECIES, RankUtils.inferRank("microsp."));
     assertEquals(Rank.SUBSPECIES, RankUtils.inferRank("nothossp."));
     for (Rank r : Rank.values()) {
       if (r.notOtherOrUnranked() && !r.hasAmbiguousMarker() && r != Rank.CULTIVAR_GROUP) {

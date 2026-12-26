@@ -15,6 +15,8 @@ in [gbif/name-parser-rust](https://github.com/gbif/name-parser-rust), which has 
   infraspecific epithet of a cultivar (`Gallus gallus domesticus 'Leghorn'`).
 - `RankUtils` infers no rank from -ia, -aria, -acea and -ina, the endings of many genera, as the Rust
   engine does: *Escherichia* was a class, *Fragaria* an infraorder.
+- `Warnings` has two new constants of the Rust engine: `AGAMO_MARKER` for the `agamosp.` or `agamovar.`
+  of an apomictic taxon and `MICROSPECIES_MARKER` for `microsp.`, which `RankUtils` reads as a species.
 - `publishedInYear` is read from a year with a letter (`Jones, 1900a`).
 - The Azerbaijani `ə` is no homoglyph; `foldToAscii` knows `Đ`, `Þ`, `þ`, `ı`, `Ħ` and `ħ`.
 
