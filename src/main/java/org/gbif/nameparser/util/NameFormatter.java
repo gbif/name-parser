@@ -203,7 +203,8 @@ public class NameFormatter {
     }
     
     if (n.getUninomial() != null) {
-      // higher rank names being just a uninomial!
+      // higher rank names being just a uninomial! In doubt it says so, "cf. Craticula"
+      appendQualifier(sb, n, NamePart.GENERIC, showQualifier);
       if (hybridMarker && n.isGraftChimaera()) {
         sb.append(GRAFT_MARKER)
             .append(" ");
@@ -228,10 +229,15 @@ public class NameFormatter {
               appendAuthorship(sb, n.getGenericAuthorship(), true, n.getCode());
             }
             sb.append(" ");
-            // we show zoological infragenerics in brackets,
-            // but use rank markers for botanical names (unless its no defined rank)
-            if (NomCode.ZOOLOGICAL == n.getCode()) {
+            // Only a subgenus and an unranked infrageneric go in brackets, with no marker:
+            // "infragen." is no marker anyone writes ("Calathus (Lindrothius) Kurnakov, 1961",
+            // "Agaricus (Hypholoma) Fr."). A subgenus only when zoological: of no code it keeps the
+            // marker it was written with, as a botanical one must (ICN Art. 21.1). Every other rank
+            // shows its marker ("Achillea sect. Ptarmica").
+            if (n.getRank() == Rank.INFRAGENERIC_NAME
+                || (n.getRank() == Rank.SUBGENUS && n.getCode() == NomCode.ZOOLOGICAL)) {
               sb.append("(");
+              appendQualifier(sb, n, NamePart.INFRAGENERIC, showQualifier);
               if (hybridMarker && hasNotho(n, NamePart.INFRAGENERIC)) {
                 sb.append(HYBRID_MARKER)
                     .append(' ');
@@ -255,6 +261,7 @@ public class NameFormatter {
                 sb.append(' ');
               }
             }
+            appendQualifier(sb, n, NamePart.INFRAGENERIC, showQualifier);
             appendInItalics(sb, n.getInfragenericEpithet(), html);
           }
           
@@ -269,6 +276,7 @@ public class NameFormatter {
             if (n.getCode() == NomCode.BACTERIAL) {
               sb.append(BACTERIAL_SUBGENUS_MARKER).append(' ');
             }
+            appendQualifier(sb, n, NamePart.INFRAGENERIC, showQualifier);
             appendInItalics(sb, n.getInfragenericEpithet(), html);
             sb.append(")");
           }
@@ -460,14 +468,18 @@ public class NameFormatter {
       if (rankMarker && n.getRank() != null && isInfraspecificMarker(n.getRank())) {
         sb.append("notho");
       } else {
+        // without the space: "Pyrocrataegus willei × libidi" would be a hybrid formula
         sb.append(HYBRID_MARKER);
-        sb.append(" ");
       }
     }
     // Render the infraspecific rank marker. Other ranks always show it; the subspecies
     // marker is hidden only for zoological names (ICZN trinomials carry no marker), so a
     // subspecies with no code — or any non-zoological code — keeps its "subsp." marker.
-    if (forceRankMarker || rankMarker && (n.getCode() != NomCode.ZOOLOGICAL || Rank.SUBSPECIES != n.getRank() || n.isHybridName())) {
+    // The rank of a cultivar is that of its own epithet, not of the infraspecific one before it:
+    // "Gallus gallus domesticus 'Leghorn'".
+    boolean ofCultivar = n.getCultivarEpithet() != null && n.getRank() != null
+        && n.getRank().isRestrictedToCode() == NomCode.CULTIVARS;
+    if (forceRankMarker || rankMarker && !ofCultivar && (n.getCode() != NomCode.ZOOLOGICAL || Rank.SUBSPECIES != n.getRank() || n.isHybridName())) {
       if (appendRankMarker(sb, n.getRank(), NameFormatter::isInfraspecificMarker, false) && n.getInfraspecificEpithet() != null) {
         sb.append(' ');
       }

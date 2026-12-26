@@ -60,9 +60,10 @@ public class UnicodeUtils {
     // ignore some frequently found quotation marks
     // https://www.cl.cam.ac.uk/~mgk25/ucs/quotes.html
     final String ignoredQuotes = "‘’“”";
-    // letters of their own the list has as look-alikes: the turkish dotless ı of Yıldırım.
+    // letters of their own the list has as look-alikes: the turkish dotless ı of Yıldırım and the
+    // azeri ə of Əliyev and Məmmədov.
     // The list itself is kept identical to the copy of name-parser-rust, which folds ı inside a name itself
-    final String ignoredLetters = "ı";
+    final String ignoredLetters = "ıə";
     try (LineReader lr = new LineReader(UnicodeUtils.class.getResourceAsStream("/unicode/homoglyphs.txt"))) {
       // we manage some codepoints differently from the official homoglyph list
       Map<Integer, Character> homoglyphs = new TreeMap<>();
@@ -575,6 +576,24 @@ public class UnicodeUtils {
           break;
         case 'ł':
           sb.append("l");
+          break;
+        case 'Đ':
+          sb.append("D");
+          break;
+        case 'Þ':
+          sb.append("Th");
+          break;
+        case 'þ':
+          sb.append("th");
+          break;
+        case 'ı':
+          sb.append("i");
+          break;
+        case 'Ħ':
+          sb.append("H");
+          break;
+        case 'ħ':
+          sb.append("h");
           break;
         default:
           sb.append(c);

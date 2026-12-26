@@ -154,7 +154,8 @@ public class UnicodeUtilsTest {
         "Nguyen, Shuǐ & Chen, 2018",
         "Pamukçuoǧlu",
         "ŞAǦBAN",
-        "Jérǒme"
+        "Jérǒme",
+        "Məmmədov"
     }) {
       assertFalse(x, UnicodeUtils.containsHomoglyphs(x));
       assertEquals(x, UnicodeUtils.replaceHomoglyphs(x, false));
@@ -225,6 +226,8 @@ public class UnicodeUtilsTest {
     assertEquals("†Lachnus bonneti", foldToAscii("†Lachnus bonneti"));
 
     assertEquals("lachs", foldToAscii("łachs"));
+    assertEquals("Thorarinsson & Yildirim", foldToAscii("Þórarinsson & Yıldırım"));
+    assertEquals("Dordevic", foldToAscii("Đorđević"));
     assertEquals("Coccinella 2-pustulata", foldToAscii("Coccinella 2-puſtulata"));
 
     String test = "ŠŒŽšœžŸ¥µÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýÿ";
