@@ -11,6 +11,20 @@ import static org.junit.Assert.*;
 public class ParsedNameTest {
   
   @Test
+  public void publishedInYear() {
+    ParsedName pn = new ParsedName();
+    pn.setPublishedIn("Smith, 1658. Bull. 3: 1799, 1905");
+    assertEquals((Integer) 1905, pn.getPublishedInYear());
+    // a letter tells the works of a year apart
+    pn.setPublishedIn("Jones, 1900a");
+    assertEquals((Integer) 1900, pn.getPublishedInYear());
+    pn.setPublishedIn("Jones, 1900ab");
+    assertNull(pn.getPublishedInYear());
+    pn.setPublishedIn(null);
+    assertNull(pn.getPublishedInYear());
+  }
+
+  @Test
   public void unrankedDefault() throws Exception {
     ParsedName n = new ParsedName();
     assertEquals(Rank.UNRANKED, n.getRank());

@@ -55,6 +55,16 @@ public class Warnings {
    * Imshia aleu3ites, Ephedra przewalskiiß
    */
   public static final String UNUSUAL_EPITHET = "epithet with digit or unusual character";
+  /**
+   * The rank marker told a taxon that reproduces asexually, by apomixis: Taraxacum agamosp. alatum,
+   * Rubus fruticosus agamovar. graecensis. The rank is that of the plain marker.
+   */
+  public static final String AGAMO_MARKER = "apomictic rank marker removed";
+  /**
+   * The species was marked as a microspecies, a narrow one that is most often, but not always, apomictic:
+   * Taraxacum microsp. alatum
+   */
+  public static final String MICROSPECIES_MARKER = "microspecies marker removed";
 
   private Warnings() {
   }

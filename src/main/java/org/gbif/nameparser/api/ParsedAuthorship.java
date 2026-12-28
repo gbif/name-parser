@@ -135,9 +135,12 @@ public class ParsedAuthorship extends CombinedAuthorship {
     this.publishedInYear = publishedInYear;
   }
 
-  /** 4-digit year in the range 1500–2100, standing as its own token. */
+  /**
+   * 4-digit year in the range 1500–2100, standing as its own token. A letter may follow that tells
+   * the works of a year apart: {@code Jones, 1900a}.
+   */
   private static final java.util.regex.Pattern PUBLISHED_IN_YEAR =
-      java.util.regex.Pattern.compile("\\b(1[5-9]\\d{2}|20\\d{2}|2100)\\b");
+      java.util.regex.Pattern.compile("\\b(1[5-9]\\d{2}|20\\d{2}|2100)[a-z]?\\b");
 
   private static Integer extractYear(String publishedIn) {
     if (publishedIn == null) return null;

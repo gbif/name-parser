@@ -710,7 +710,7 @@ public class NameFormatterTest {
     
     pn.setGenus("Abies");
     pn.setRank(Rank.INFRAGENERIC_NAME);
-    assertEquals("Abies infragen. Pinoideae Mill.", pn.canonicalName());
+    assertEquals("Abies (Pinoideae) Mill.", pn.canonicalName());
     
     pn.setRank(Rank.SUBGENUS);
     assertEquals("Abies subg. Pinoideae Mill.", pn.canonicalName());
@@ -745,7 +745,7 @@ public class NameFormatterTest {
     assertEquals("Abies alba alpina Mill.", pn.canonicalName());
     
     pn.setNotho(NamePart.INFRASPECIFIC);
-    assertEquals("Abies alba × alpina Mill.", pn.canonicalName());
+    assertEquals("Abies alba ×alpina Mill.", pn.canonicalName());
     
     pn.setNotho(NamePart.GENERIC);
     assertEquals("× Abies alba alpina Mill.", pn.canonicalName());
@@ -801,7 +801,7 @@ public class NameFormatterTest {
     pn.setRank(Rank.INFRAGENERIC_NAME);
     assertName(
         "Odontohypopomus",
-        "Brachyhypopomus infragen. Odontohypopomus Sullivan, Zuanon & Cox Fernandes, 2013"
+        "Brachyhypopomus (Odontohypopomus) Sullivan, Zuanon & Cox Fernandes, 2013"
     );
     
     // with given rank marker it is shown instead of brackets
@@ -1012,6 +1012,52 @@ public class NameFormatterTest {
     return a;
   }
   
+  /**
+   * Of the zoological ranks only a subgenus goes in brackets.
+   */
+  @Test
+  public void zoologicalInfragenus() {
+    pn.setGenus("Mus");
+    pn.setInfragenericEpithet("Musculi");
+    pn.setRank(Rank.INFRAGENUS);
+    pn.setCode(NomCode.ZOOLOGICAL);
+    assertName("Musculi", "Mus infrag. Musculi");
+  }
+
+  /**
+   * The rank of a cultivar is that of its own epithet.
+   */
+  @Test
+  public void cultivarOfInfraspecific() {
+    pn.setGenus("Gallus");
+    pn.setSpecificEpithet("gallus");
+    pn.setInfraspecificEpithet("domesticus");
+    pn.setCultivarEpithet("Leghorn");
+    pn.setRank(Rank.CULTIVAR);
+    pn.setCode(NomCode.CULTIVARS);
+    assertEquals("Gallus gallus domesticus 'Leghorn'", NameFormatter.canonical(pn));
+  }
+
+  /**
+   * A qualified uninomial and subgenus say so, but not in the minimal name.
+   */
+  @Test
+  public void qualifiedUninomialAndSubgenus() {
+    pn.setUninomial("Craticula");
+    pn.setType(NameType.INFORMAL);
+    pn.setEpithetQualifier(NamePart.GENERIC, "cf.");
+    assertName("Craticula", "cf. Craticula");
+
+    pn = new ParsedName();
+    pn.setGenus("Glenea");
+    pn.setInfragenericEpithet("Macroglenea");
+    pn.setSpecificEpithet("anulicornis");
+    pn.setRank(Rank.SPECIES);
+    pn.setType(NameType.INFORMAL);
+    pn.setEpithetQualifier(NamePart.INFRAGENERIC, "cf.");
+    assertName("Glenea anulicornis", "Glenea anulicornis", "Glenea (cf. Macroglenea) anulicornis");
+  }
+
   private void assertNameNull() {
     assertName(null, null, null);
   }

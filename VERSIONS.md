@@ -4,6 +4,22 @@ The major versions of the GBIF name parser and, since 5.0.0, of its api. The par
 in [gbif/name-parser-rust](https://github.com/gbif/name-parser-rust), which has its own
 `VERSIONS.md`.
 
+## Unreleased
+
+- `NameFormatter` follows the Rust engine's formatter in what still differed: only a zoological
+  subgenus and an unranked infrageneric name go in brackets, with no marker (`Agaricus (Hypholoma)
+  Fr.`, no longer `infragen.`; `Mus infrag. Musculi`), the qualifier of a subgenus is shown, and the
+  hybrid sign before an infraspecific epithet has no space (`Abies alba ×alpina`), which would make
+  it a formula.
+- `NameFormatter` shows the qualifier of a uninomial (`cf. Craticula`) and no `cv.` before the
+  infraspecific epithet of a cultivar (`Gallus gallus domesticus 'Leghorn'`).
+- `RankUtils` infers no rank from -ia, -aria, -acea and -ina, the endings of many genera, as the Rust
+  engine does: *Escherichia* was a class, *Fragaria* an infraorder.
+- `Warnings` has two new constants of the Rust engine: `AGAMO_MARKER` for the `agamosp.` or `agamovar.`
+  of an apomictic taxon and `MICROSPECIES_MARKER` for `microsp.`, which `RankUtils` reads as a species.
+- `publishedInYear` is read from a year with a letter (`Jones, 1900a`).
+- The Azerbaijani `ə` is no homoglyph; `foldToAscii` knows `Đ`, `Þ`, `þ`, `ı`, `Ħ` and `ħ`.
+
 ## 6.0.2 (2026-11-27)
 
 - `ParsedName.anchor()` drops the GTDB suffix of a split taxon (`Desulfobacterota_B` anchors on
